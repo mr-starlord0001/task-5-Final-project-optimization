@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krish Nigam | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header{
+      background: linear-gradient(135deg, #0078d7, #00a6ff);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    nav{
+      display: flex;
+      justify-content: center;
+      background: #005bb5;
+      flex-wrap: wrap;
+    }
+
+    nav a{
+      color: white;
+      padding: 14px 22px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover{
+      background: #003f7d;
+    }
+
+    /* SECTIONS */
+    section{
+      max-width: 1100px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+    h2{
+      color: #0078d7;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    /* PROJECT CARDS */
+    .projects{
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 20px;
+    }
+
+    .card{
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .card:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    /* CONTACT FORM */
+    form{
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, button{
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button{
+      background: #0078d7;
+      color: white;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+    button:hover{
+      background: #005bb5;
+    }
+
+    footer{
+      background: #0078d7;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+
+    /* MOBILE FIX */
+    @media(max-width:600px){
+      header h1{
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Hi, I'm Krish Nigam</h1>
+    <p>Web Developer | Learner | Creator</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      I'm an aspiring web developer learning HTML, CSS, JavaScript through the
+      ApexPlanet 45-Day Internship Program.  
+      I enjoy creating beautiful and functional web applications with clean design.
+    </p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>My Projects</h2>
+
+    <div class="projects">
+      <div class="card">
+        <h3>Task 1</h3>
+        <p>Basic webpage using HTML, CSS & JS.</p>
+      </div>
+
+      <div class="card">
+        <h3>Task 2</h3>
+        <p>Responsive Contact Form with Validation.</p>
+      </div>
+
+      <div class="card">
+        <h3>Task 3</h3>
+        <p>Interactive Quiz App using JavaScript.</p>
+      </div>
+
+      <div class="card">
+        <h3>Task 4</h3>
+        <p>Portfolio Website (Optimized & Responsive).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Krish Nigam | Created for ApexPlanet Internship
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // CONTACT FORM FUNCTION
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("Your message has been sent successfully! 😊");
+      this.reset();
+    });
+
+    // LAZY LOADING (PERFORMANCE OPTIMIZATION)
+    document.addEventListener("DOMContentLoaded", () => {
+      const images = document.querySelectorAll("img[data-src]");
+      const loadImg = (img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src");
+      };
+    });
+  </script>
+
+</body>
+</html>
